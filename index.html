@@ -4,226 +4,456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>Wedding Invitation</title>
+<title>The Golden Invitation</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap');
+
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d8bd83;
+    --light-gold: #f3e4bd;
+    --dark-gold: #8e7040;
 }
 
 body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at center, #292116 0%, #11100d 40%, #050505 100%);
-  color: #eee4d0;
-  font-family: Georgia, serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+    min-height: 100vh;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 45%, #29231b 0%, #11100e 42%, #050505 100%);
+    color: var(--light-gold);
+    font-family: 'Montserrat', sans-serif;
 }
 
-/* Khung viền */
+.scene {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 24px;
+}
+
+/* Ánh sáng nền */
+.ambient {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: #c39b53;
+    filter: blur(150px);
+    opacity: .10;
+    animation: ambient 7s ease-in-out infinite alternate;
+}
+
+@keyframes ambient {
+    from { transform: scale(.8); opacity: .06; }
+    to { transform: scale(1.2); opacity: .15; }
+}
+
+/* Khung Art Deco */
 .frame {
-  position: fixed;
-  inset: 20px;
-  border: 1px solid rgba(201,173,120,.55);
-  pointer-events: none;
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(216,189,131,.35);
+    pointer-events: none;
 }
 
+.frame::before,
 .frame::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(201,173,120,.18);
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(216,189,131,.12);
+}
+
+.corner {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border-color: var(--gold);
+    opacity: .8;
+}
+
+.top-left {
+    top: 22px;
+    left: 22px;
+    border-top: 1px solid;
+    border-left: 1px solid;
+}
+
+.top-right {
+    top: 22px;
+    right: 22px;
+    border-top: 1px solid;
+    border-right: 1px solid;
+}
+
+.bottom-left {
+    bottom: 22px;
+    left: 22px;
+    border-bottom: 1px solid;
+    border-left: 1px solid;
+}
+
+.bottom-right {
+    bottom: 22px;
+    right: 22px;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
 }
 
 /* Nội dung */
-.container {
-  width: 90%;
-  max-width: 600px;
-  text-align: center;
-  animation: fadeIn 1.5s ease;
+.content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 520px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: #bba477;
+    margin-bottom: 30px;
+    opacity: .9;
+}
+
+.heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 7vw, 55px);
+    font-weight: 300;
+    letter-spacing: 5px;
+    line-height: 1.1;
+    background: linear-gradient(
+        110deg,
+        #927343,
+        #f5e7c4,
+        #b18d50,
+        #f5e7c4
+    );
+    background-size: 200% auto;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: goldFlow 6s linear infinite;
+}
+
+@keyframes goldFlow {
+    to { background-position: 200% center; }
 }
 
 .subtitle {
-  font: 10px Arial, sans-serif;
-  letter-spacing: 6px;
-  color: #c9ad78;
-  text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #a99879;
+    letter-spacing: 2px;
+    margin-top: 12px;
+    margin-bottom: 38px;
+}
+
+/* Thiệp 3D */
+.card-scene {
+    width: 280px;
+    height: 340px;
+    perspective: 1200px;
+    position: relative;
+    margin-bottom: 32px;
+}
+
+.invitation {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform 1.5s cubic-bezier(.2,.7,.15,1);
+}
+
+.invitation.opened {
+    transform: rotateY(-12deg) rotateX(3deg) translateY(-18px);
+}
+
+/* Phần thân thiệp */
+.card {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(145deg, #282116, #17130e 55%, #302719);
+    border: 1px solid #a88b56;
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.65),
+        inset 0 0 35px rgba(216,189,131,.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(216,189,131,.5);
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 19px;
+    border: 1px solid rgba(216,189,131,.15);
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    transition: opacity .8s ease, transform 1s ease;
+}
+
+.monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 94px;
+    font-weight: 300;
+    letter-spacing: -12px;
+    padding-right: 12px;
+    line-height: 1;
+    background: linear-gradient(135deg, #8c6b37, #f7e7bb, #a27c42);
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    text-shadow: 0 4px 20px rgba(218,183,112,.12);
 }
 
 .ornament {
-  width: 65px;
-  height: 1px;
-  background: #c9ad78;
-  margin: 35px auto;
+    width: 90px;
+    height: 1px;
+    margin: 22px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 
-h1 {
-  font-size: clamp(30px, 7vw, 52px);
-  font-weight: 400;
-  letter-spacing: 7px;
-  line-height: 1.4;
+.card-caption {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #c5ad7d;
 }
 
-h1 span {
-  display: block;
-  color: #c9ad78;
-  font-size: 16px;
-  letter-spacing: 9px;
-  margin-top: 15px;
-}
-
-/* Phong bì */
-.envelope {
-  position: relative;
-  width: 160px;
-  height: 105px;
-  margin: 55px auto 0;
-  border: 1px solid #c9ad78;
-  background: linear-gradient(145deg,#211b10,#0d0c09);
-  box-shadow: 0 15px 40px #0009;
-  transition: .7s;
-}
-
-.envelope::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(145deg,transparent 49.5%,#c9ad78 50%,transparent 50.7%),
-    linear-gradient(215deg,transparent 49.5%,#c9ad78 50%,transparent 50.7%);
-}
-
+/* Nắp thiệp */
 .flap {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 50%;
-  background: #1c170f;
-  clip-path: polygon(0 0,100% 0,50% 100%);
-  transform-origin: top;
-  transition: transform 1s ease;
-  z-index: 2;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #493923, #211a12);
+    clip-path: polygon(0 0, 100% 0, 50% 53%);
+    transform-origin: top center;
+    transform: rotateX(0deg);
+    transition: transform 1.4s cubic-bezier(.2,.7,.15,1);
+    z-index: 5;
+    border-top: 1px solid rgba(243,228,189,.5);
 }
 
-.seal {
-  position: absolute;
-  z-index: 3;
-  top: 47%;
-  left: 50%;
-  transform: translate(-50%,-50%);
-  width: 32px;
-  height: 32px;
-  border: 1px solid #c9ad78;
-  border-radius: 50%;
-  background: #17120b;
-  color: #eadbb8;
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  transition: opacity .4s;
-}
-
-/* Nút mở thư */
-button {
-  margin-top: 45px;
-  padding: 17px 35px;
-  border: 1px solid #c9ad78;
-  background: transparent;
-  color: #eadbb8;
-  font-size: 10px;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition: .4s;
-}
-
-button:hover {
-  background: #c9ad78;
-  color: #080808;
-  box-shadow: 0 0 25px #c9ad7840;
-}
-
-.footer {
-  margin-top: 22px;
-  font: 9px Arial, sans-serif;
-  letter-spacing: 3px;
-  color: #847967;
-}
-
-/* Hiệu ứng */
 .opened .flap {
-  transform: rotateX(180deg);
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+/* Con dấu */
+.seal {
+    position: absolute;
+    z-index: 7;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 67px;
+    height: 67px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, #f0dba9, #a27c42 48%, #62451f 85%);
+    border: 1px solid #e8d29c;
+    box-shadow:
+        0 5px 20px rgba(0,0,0,.45),
+        inset 0 0 0 4px rgba(77,51,19,.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: #3b2b17;
+    transition: opacity .5s ease, transform .8s ease;
 }
 
 .opened .seal {
-  opacity: 0;
-}
-
-.opened .envelope {
-  transform: translateY(8px);
-}
-
-@keyframes fadeIn {
-  from {
     opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
+    transform: translate(-50%, -50%) scale(1.7) rotate(25deg);
+}
+
+/* Ánh sáng quét */
+.card-shine {
+    position: absolute;
+    top: -100%;
+    left: -80%;
+    width: 55%;
+    height: 300%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,239,195,.09),
+        transparent
+    );
+    transform: rotate(25deg);
+    animation: shine 6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes shine {
+    0%, 55% { left: -100%; }
+    100% { left: 150%; }
+}
+
+/* Nút mở thư */
+.open-button {
+    position: relative;
+    padding: 15px 38px;
+    color: var(--light-gold);
+    background: transparent;
+    border: 1px solid rgba(216,189,131,.65);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: .4s ease;
+}
+
+.open-button:hover {
+    background: rgba(216,189,131,.12);
+    box-shadow: 0 0 30px rgba(216,189,131,.12);
+    border-color: var(--light-gold);
+    letter-spacing: 5px;
+}
+
+.hint {
+    margin-top: 18px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #81745e;
+    transition: opacity .5s ease;
+}
+
+.opened ~ .hint {
+    opacity: 0;
+}
+
+/* Chữ sau khi mở */
+.after-open {
+    margin-top: 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: var(--light-gold);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: .8s ease;
+}
+
+.after-open.visible {
     opacity: 1;
     transform: translateY(0);
-  }
 }
 
-@media(max-width:480px) {
-  .frame { inset: 12px; }
+@media (max-width: 480px) {
+    .frame { inset: 13px; }
+    .card-scene {
+        width: 250px;
+        height: 310px;
+    }
+    .eyebrow { letter-spacing: 4px; }
 }
 </style>
 </head>
 
 <body>
+<main class="scene">
 
-<div class="frame"></div>
+    <div class="ambient"></div>
 
-<main class="container" id="cover">
+    <div class="frame">
+        <span class="corner top-left"></span>
+        <span class="corner top-right"></span>
+        <span class="corner bottom-left"></span>
+        <span class="corner bottom-right"></span>
+    </div>
 
-  <div class="subtitle">
-    A Moment To Remember
-  </div>
+    <section class="content">
 
-  <div class="ornament"></div>
+        <div class="eyebrow">A CELEBRATION OF LOVE</div>
 
-  <h1>
-    THE WEDDING
-    <span>INVITATION</span>
-  </h1>
+        <h1 class="heading">The Golden<br>Invitation</h1>
 
-  <div class="envelope" id="envelope">
-    <div class="flap"></div>
-    <div class="seal">✦</div>
-  </div>
+        <p class="subtitle">An unforgettable beginning</p>
 
-  <button id="openButton">
-    OPEN INVITATION
-  </button>
+        <div class="card-scene">
+            <div class="invitation" id="invitation">
 
-  <div class="footer">
-    TRÂN TRỌNG KÍNH MỜI
-  </div>
+                <div class="card">
+                    <div class="card-shine"></div>
 
+                    <div class="card-content">
+                        <div class="monogram">K H</div>
+                        <div class="ornament"></div>
+                        <div class="card-caption">WITH LOVE & ELEGANCE</div>
+                    </div>
+                </div>
+
+                <div class="flap"></div>
+
+                <div class="seal">K H</div>
+
+            </div>
+        </div>
+
+        <button class="open-button" id="openButton">
+            OPEN THE INVITATION
+        </button>
+
+        <p class="hint" id="hint">PLEASE OPEN WITH LOVE</p>
+
+        <div class="after-open" id="afterOpen">
+            A beautiful story is about to unfold.
+        </div>
+
+    </section>
 </main>
 
 <script>
-const button = document.getElementById("openButton");
-const cover = document.getElementById("cover");
+const invitation = document.getElementById('invitation');
+const button = document.getElementById('openButton');
+const hint = document.getElementById('hint');
+const afterOpen = document.getElementById('afterOpen');
 
-button.addEventListener("click", () => {
-  cover.classList.add("opened");
-  button.textContent = "INVITATION OPENED";
-  button.disabled = true;
+let isOpened = false;
+
+button.addEventListener('click', () => {
+    if (isOpened) return;
+
+    isOpened = true;
+
+    invitation.classList.add('opened');
+    button.textContent = 'INVITATION OPENED';
+    button.style.opacity = '0.45';
+    button.style.cursor = 'default';
+    hint.style.opacity = '0';
+
+    setTimeout(() => {
+        afterOpen.classList.add('visible');
+    }, 900);
 });
 </script>
 

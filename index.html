@@ -1,85 +1,231 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>A Special Invitation</title>
+<title>Wedding Invitation</title>
+
 <style>
-  :root { --gold:#c9ad75; --gold-light:#ead9ad; --ink:#080808; }
-  * { box-sizing:border-box; }
-  html,body { margin:0; min-height:100%; background:var(--ink); color:#f4efe5; }
-  body {
-    font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
-    min-height:100svh; overflow:hidden;
-    background:
-      radial-gradient(ellipse at 50% 42%, rgba(148,112,54,.14), transparent 42%),
-      radial-gradient(ellipse at 50% 100%, rgba(93,68,34,.10), transparent 45%),
-      #080808;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at center, #292116 0%, #11100d 40%, #050505 100%);
+  color: #eee4d0;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Khung viền */
+.frame {
+  position: fixed;
+  inset: 20px;
+  border: 1px solid rgba(201,173,120,.55);
+  pointer-events: none;
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(201,173,120,.18);
+}
+
+/* Nội dung */
+.container {
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  animation: fadeIn 1.5s ease;
+}
+
+.subtitle {
+  font: 10px Arial, sans-serif;
+  letter-spacing: 6px;
+  color: #c9ad78;
+  text-transform: uppercase;
+}
+
+.ornament {
+  width: 65px;
+  height: 1px;
+  background: #c9ad78;
+  margin: 35px auto;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 52px);
+  font-weight: 400;
+  letter-spacing: 7px;
+  line-height: 1.4;
+}
+
+h1 span {
+  display: block;
+  color: #c9ad78;
+  font-size: 16px;
+  letter-spacing: 9px;
+  margin-top: 15px;
+}
+
+/* Phong bì */
+.envelope {
+  position: relative;
+  width: 160px;
+  height: 105px;
+  margin: 55px auto 0;
+  border: 1px solid #c9ad78;
+  background: linear-gradient(145deg,#211b10,#0d0c09);
+  box-shadow: 0 15px 40px #0009;
+  transition: .7s;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(145deg,transparent 49.5%,#c9ad78 50%,transparent 50.7%),
+    linear-gradient(215deg,transparent 49.5%,#c9ad78 50%,transparent 50.7%);
+}
+
+.flap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 50%;
+  background: #1c170f;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 2;
+}
+
+.seal {
+  position: absolute;
+  z-index: 3;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 32px;
+  height: 32px;
+  border: 1px solid #c9ad78;
+  border-radius: 50%;
+  background: #17120b;
+  color: #eadbb8;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  transition: opacity .4s;
+}
+
+/* Nút mở thư */
+button {
+  margin-top: 45px;
+  padding: 17px 35px;
+  border: 1px solid #c9ad78;
+  background: transparent;
+  color: #eadbb8;
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .4s;
+}
+
+button:hover {
+  background: #c9ad78;
+  color: #080808;
+  box-shadow: 0 0 25px #c9ad7840;
+}
+
+.footer {
+  margin-top: 22px;
+  font: 9px Arial, sans-serif;
+  letter-spacing: 3px;
+  color: #847967;
+}
+
+/* Hiệu ứng */
+.opened .flap {
+  transform: rotateX(180deg);
+}
+
+.opened .seal {
+  opacity: 0;
+}
+
+.opened .envelope {
+  transform: translateY(8px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
-  .frame { position:fixed; inset:18px; border:1px solid rgba(201,173,117,.55); pointer-events:none; }
-  .frame:before { content:""; position:absolute; inset:5px; border:1px solid rgba(201,173,117,.16); }
-  .corner { position:absolute; width:24px; height:24px; border-color:var(--gold); opacity:.8; }
-  .tl {top:-1px;left:-1px;border-top:1px solid;border-left:1px solid}
-  .tr {top:-1px;right:-1px;border-top:1px solid;border-right:1px solid}
-  .bl {bottom:-1px;left:-1px;border-bottom:1px solid;border-left:1px solid}
-  .br {bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid}
-  main { min-height:100svh; display:grid; place-items:center; padding:48px 28px; text-align:center; }
-  .cover { width:min(560px,100%); animation:appear 1.3s ease both; }
-  .eyebrow { color:var(--gold); letter-spacing:.42em; font:10px/1.6 Arial,sans-serif; text-transform:uppercase; }
-  .seal { width:76px;height:76px;margin:42px auto 30px;border:1px solid rgba(201,173,117,.75);border-radius:50%;display:grid;place-items:center;color:var(--gold-light);font-size:23px;letter-spacing:.05em;position:relative; }
-  .seal:before { content:"";position:absolute;inset:6px;border:1px solid rgba(201,173,117,.3);border-radius:50%; }
-  .rule { width:54px;height:1px;background:var(--gold);opacity:.7;margin:0 auto 25px; }
-  h1 { font-weight:400; font-size:clamp(28px,6vw,42px); letter-spacing:.16em; line-height:1.35; margin:0; }
-  .sub { color:#bcb3a3; font:10px/1.8 Arial,sans-serif; letter-spacing:.3em; margin-top:14px; }
-  button { margin-top:48px; padding:16px 30px; border:1px solid rgba(201,173,117,.8); background:transparent; color:var(--gold-light); font:10px Arial,sans-serif; letter-spacing:.28em; cursor:pointer; transition:.35s ease; }
-  button:hover { background:var(--gold); color:#090909; box-shadow:0 0 28px rgba(201,173,117,.18); }
-  .hint { margin-top:20px;color:#756d60;font:9px Arial,sans-serif;letter-spacing:.18em; }
-  .letter { display:none; width:min(650px,100%); padding:42px 24px; animation:rise .9s ease both; }
-  .letter.show { display:block; }
-  .letter .eyebrow { margin-bottom:32px; }
-  .letter h2 { font-size:clamp(28px,6vw,44px);font-weight:400;line-height:1.35;margin:0;color:var(--gold-light); }
-  .amp { color:var(--gold);font-style:italic;font-size:.8em;display:block;margin:8px 0; }
-  .letter .date { margin-top:30px;color:#d4c8b2;font:11px Arial,sans-serif;letter-spacing:.28em; }
-  .letter .note { margin:28px auto 0;max-width:390px;color:#a69d8e;font-size:14px;line-height:1.9; }
-  .back { margin-top:34px; padding:12px 18px; }
-  @keyframes appear { from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none} }
-  @keyframes rise { from{opacity:0;transform:translateY(22px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)} }
-  @media(max-width:480px){.frame{inset:12px}.seal{margin-top:34px}button{margin-top:38px}}
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width:480px) {
+  .frame { inset: 12px; }
+}
 </style>
 </head>
+
 <body>
-<div class="frame"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i></div>
-<main>
-  <section class="cover" id="cover">
-    <div class="eyebrow">You are cordially invited</div>
-    <div class="seal" aria-hidden="true">K<span style="font-size:13px;color:#9e895f">&</span> C</div>
-    <div class="rule"></div>
-    <h1>A SPECIAL<br>INVITATION</h1>
-    <div class="sub">A CELEBRATION OF LOVE</div>
-    <button id="openBtn">OPEN THE INVITATION</button>
-    <div class="hint">PLEASE JOIN US FOR THIS SPECIAL OCCASION</div>
-  </section>
-  <section class="letter" id="letter" aria-live="polite">
-    <div class="eyebrow">Together with their families</div>
-    <h2>Khánh Huyền <span class="amp">&</span> Công Hạnh</h2>
-    <div class="rule" style="margin-top:30px"></div>
-    <div class="date">16 · 12 · 2026</div>
-    <p class="note">Trân trọng kính mời bạn đến chung vui<br>trong ngày hạnh phúc của chúng tôi.</p>
-    <button class="back" id="backBtn">BACK TO COVER</button>
-  </section>
+
+<div class="frame"></div>
+
+<main class="container" id="cover">
+
+  <div class="subtitle">
+    A Moment To Remember
+  </div>
+
+  <div class="ornament"></div>
+
+  <h1>
+    THE WEDDING
+    <span>INVITATION</span>
+  </h1>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="seal">✦</div>
+  </div>
+
+  <button id="openButton">
+    OPEN INVITATION
+  </button>
+
+  <div class="footer">
+    TRÂN TRỌNG KÍNH MỜI
+  </div>
+
 </main>
+
 <script>
-  const cover = document.getElementById('cover');
-  const letter = document.getElementById('letter');
-  document.getElementById('openBtn').addEventListener('click', () => {
-    cover.style.display = 'none';
-    letter.classList.add('show');
-  });
-  document.getElementById('backBtn').addEventListener('click', () => {
-    letter.classList.remove('show');
-    cover.style.display = 'block';
-  });
+const button = document.getElementById("openButton");
+const cover = document.getElementById("cover");
+
+button.addEventListener("click", () => {
+  cover.classList.add("opened");
+  button.textContent = "INVITATION OPENED";
+  button.disabled = true;
+});
 </script>
+
 </body>
 </html>
